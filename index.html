@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183c32">
+<title>RC–00 · Single-stage gear reducer</title>
+<link rel="stylesheet" href="viewer/studio.css">
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><span class="brand-icon" data-icon="model"></span> Assembly viewer</div>
+  <span class="mast-rule"></span><span class="project">Mechanical design</span>
+  <button class="doc-button" id="drawing"><i data-icon="drawing"></i><span>Drawing &amp; notes</span></button>
+</header>
+<main>
+  <div class="title-row">
+    <div><div class="drawing-id"><span></span> RC–00 <b>/</b> ASSEMBLY DRAWING</div>
+    <h1>Single-stage gear reducer</h1><p class="subtitle" lang="ro">Reductor cilindric cu o treaptă</p></div>
+    <div class="file-wrap"><button id="files" class="primary" aria-expanded="false"><i data-icon="download"></i> Model files <i data-icon="down"></i></button>
+      <div id="downloads" class="popover" hidden><a href="model/RC-00.step" download>CAD assembly <b>STEP</b></a><a href="model/RC-00.glb" download>Browser model <b>GLB</b></a><a href="views/isometric.png" download>Isometric view <b>PNG</b></a><a href="views/front-perspective.png" download>Front perspective <b>PNG</b></a><a href="views/rear-perspective.png" download>Rear perspective <b>PNG</b></a></div>
+    </div>
+  </div>
+  <div class="workspace">
+    <aside class="panel">
+      <nav class="tabs" aria-label="Inspector"><button id="tab-assembly" aria-pressed="true">Assembly</button><button id="tab-specs" aria-pressed="false">Specifications</button></nav>
+      <div id="assembly-panel"><div class="tree-head"><i data-icon="layers"></i><strong>Component tree</strong><span id="component-count"></span></div>
+        <div class="tree" id="tree"></div>
+        <div class="selection" id="selection" hidden></div>
+      </div>
+      <div id="specs-panel" hidden></div>
+      <div class="panel-bottom"><i data-icon="ruler"></i><span>Drawing scale <b>1:1</b></span><span>Units <b>mm</b></span></div>
+    </aside>
+    <section class="stage" aria-label="Interactive gearbox model">
+      <div id="viewport" tabindex="0" aria-label="3D model. Drag to orbit, scroll to zoom, right-drag to pan."></div>
+      <div class="stage-top">
+        <div class="camera-control"><i data-icon="cube"></i><select id="camera" aria-label="Camera view"><option>Isometric</option><option>Front perspective</option><option>Rear perspective</option><option>Top</option><option>Side elevation</option><option disabled hidden>Custom view</option></select><i data-icon="down"></i></div>
+        <div class="tools"><button id="fit" title="Fit model (F)" aria-label="Fit model"><i data-icon="fit"></i></button><button id="edges" title="Show edges" aria-label="Show edges" aria-pressed="false"><i data-icon="edges"></i></button><button id="grid" title="Show grid" aria-label="Show grid" aria-pressed="true"><i data-icon="grid"></i></button></div>
+      </div>
+      <div id="notice" role="status">Loading assembly…</div>
+      <div class="stage-bottom">
+        <div class="triad"><svg viewBox="0 0 64 58" id="axes" aria-label="Model coordinate axes"></svg></div>
+        <div id="modes" aria-label="Assembly configuration"><button aria-pressed="true" data-mode="Assembled">Assembled</button><button data-mode="Open housing">Open housing</button><button data-mode="Drivetrain">Drivetrain</button><button data-mode="Exploded">Exploded</button></div>
+        <div id="scale" title="Length at the orbit centre"><span>50 mm</span><em></em></div>
+      </div>
+    </section>
+  </div>
+  <div class="info-row">
+    <div><small>RATED POWER</small><strong>22.5 <em>kW</em></strong></div>
+    <div><small>TRANSMISSION RATIO</small><strong>4.5 <em>: 1</em></strong></div>
+    <div><small>SHAFT CENTRES</small><strong>160 <em>mm</em></strong></div>
+    <div><small>BEARING SERIES</small><strong>30206 <em>/</em> 30208</strong></div>
+  </div>
+  <footer><span><i data-icon="file"></i> Ansamblu_Stoian_Alin.dwg</span><span>Drag to orbit <b>·</b> Scroll to zoom <b>·</b> Right-drag to pan</span></footer>
+</main>
+<dialog id="reference"><div class="dialog-top"><div><div class="drawing-id">RC–00 / REFERENCE</div><h2>Drawing &amp; model notes</h2></div><button id="close" aria-label="Close dialog"><i data-icon="close"></i></button></div>
+  <div class="reference-tabs"><button data-ref="side" aria-pressed="true">Side elevation</button><button data-ref="plan">Sectional plan</button><button data-ref="notes">Model basis</button></div>
+  <div id="sheet"><img id="sheet-img" src="viewer/side.svg" alt="Side elevation extracted from the source DWG"></div>
+  <article id="model-notes" hidden>
+  <h3>Drawing-based reconstruction</h3><p>The model follows the millimetre geometry of drawing RC-00. The assembly covers all 18 parts-list positions. Some positions contain multiple components. The source specifies Fc 200 castings and 17MnCr10 shafts and gears. Surface colours are illustrative.</p>
+  <h3>Dimensions and fits</h3><p>The CAD footprint is 444.285 mm wide, the cover crown is 352.857 mm high and the shaft centres sit 206.429 mm above the base. The drawing rounds these to 444, 353 and 206 mm. The axes are exactly 160 mm apart. The shaft ends use the Ø40 k6 and Ø50 k6 nominal sizes.</p>
+  <p>The axial dimension reads 354 mm. Its extension points measure 363.57 mm and the final shaft outlines span 369.03 mm. This model follows the final outlines. The 82 mm and 110 mm callouts use different shoulder references.</p>
+  <h3>Gear definition</h3><p>The drawn pitch radii are 34.44 and 117.34 mm. Their sum and ratio disagree with the specified 160 mm and 4.5:1. The model uses an inferred 18/81-tooth pair with pitch radii of 29.09 and 130.91 mm. The tooth form uses a 20° normal pressure angle and opposite 11.31° helices inferred from the diagonal strokes. The faces follow the drawn widths of 68.57 and 64.29 mm. Tooth curves are approximations to involutes.</p>
+  <h3>Bearings, keys and seats</h3><p>The two 30206 bearings use 30 × 62 × 17.25 mm envelopes. The two 30208 bearings use 40 × 80 × 19.75 mm envelopes. The drawing depicts larger envelopes. The model uses nominal bearing seats, schematic opposed rollers, the listed seals and all three key sizes. The output seal sits inboard to clear the 90 mm key. Shoulder retention, bearing installation over the larger shaft ends and preload need an assembly detail.</p>
+  <p><a href="https://cad.timken.com/item/tapered-roller-bearings-ts-tapered-single-/tapered-roller-bearings-ts-tapered-single-metric/30206" target="_blank" rel="noopener">Timken 30206 ↗</a> &nbsp; <a href="https://cad.timken.com/item/tapered-roller-bearings-ts-tapered-single-/tapered-roller-bearings-ts-tapered-single-metric/30208" target="_blank" rel="noopener">Timken 30208 ↗</a></p>
+  <h3>Operating data</h3><p>The technical values are transcribed from the drawing. The stated speeds of 1,318 and 307 rpm imply a ratio of 4.29. The stated input torque of 247.5 N·m at 1,318 rpm implies about 34.2 kW. The drawing lists 22.5 kW.</p>
+  <h3>Detail status</h3><p>This is a starting model for LOD 400 development. Internal wall sections, bearing internals, rear ribs, mount holes, accessory depths, fastener details and seal seats include assumptions. Fabrication release requires approved part drawings, fits, tolerances, complete tooth data and assembly details. LOD 500 requires verification against the built reducer.</p>
+  </article>
+  <div class="dialog-foot"><span>Stoian Alin-Stefan · RC-00 · 25.11.2026</span><a href="Ansamblu_Stoian_Alin.dwg" download>Original DWG <i data-icon="download"></i></a></div>
+</dialog>
+<script src="viewer/geometry.js"></script><script src="viewer/app.js"></script>
+</body></html>
